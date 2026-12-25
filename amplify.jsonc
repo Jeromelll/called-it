@@ -1,0 +1,22 @@
+{
+  "name": "calledit",
+  "env": {
+    "production": {},
+    "preview": {}
+  },
+  "spa_fallback": "/index.html",
+  "deploy": {
+    "install": "npm ci",
+    "build": "npm run build",
+    "output_directory": "dist"
+  },
+  "backend": {
+    "auth": {
+      "appName": "Called It",
+      "emailAndPassword": {
+        "enabled": true,
+        "minPasswordLength": 8
+      }
+    }
+  }
+}
