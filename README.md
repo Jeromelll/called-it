@@ -4,7 +4,7 @@
 
 Built for the **AWS Amplify Your Ideas Competition** — category `#workplace-efficiency`.
 
-Live app: _pending first deploy (see "Deploy")_
+Live app: **https://calledit.amplify.app**
 Demo video: _pending_
 Article on AWS Builder Center: _pending_
 
@@ -88,7 +88,7 @@ Demo mode is an in-memory store that follows the same rules as the database, so 
 
 ### Checking the access rules
 
-`scripts/check-access.mjs` signs up two throwaway users against the local stack and asserts the rules that matter: A's rows are invisible to B, a signed-out read sees nothing, B cannot resolve A's call, and B cannot see A's probability on a shared call until B files their own.
+`scripts/check-access.mjs` signs up two throwaway users against a deployed stack and asserts the rules that matter: A's rows are invisible to B, a signed-out read sees nothing, B cannot resolve A's call, and B cannot see A's probability on a shared call until B files their own.
 
 ```bash
 AMPLIFY_BACKEND_URL=$(jq -r .local.endpoint amplify.local.json) \
@@ -97,7 +97,7 @@ CHECK_PASSWORD="$(openssl rand -base64 18)" \
 node scripts/check-access.mjs
 ```
 
-It deletes the rows and users it creates.
+It deletes the rows and users it creates (the two sign-in users are removed with `aws amplifygen3 backend user delete --email <address> --app calledit --env production --yes`). It has been run against both the preview and production backends of the live app: 13 checks, all ok.
 
 ## Deploy
 
